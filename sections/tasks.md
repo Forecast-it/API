@@ -30,6 +30,7 @@
 | approved         | Boolean                                    |
 | start_date       | Date                                       |
 | end_date         | Date                                       |
+| duration         | ***only v3 & v4*** Integer. Whole working days the task spans, counting the first working day on or after the start as day 1. Null when the task has no duration. |
 | bug              | Boolean                                    |
 | high_priority    | Boolean                                    |
 | un_billable      | Boolean                                    |
@@ -63,8 +64,9 @@
       "forecast":26.0,
       "remaining":26.0,
       "approved":true,
-      "start_date":"2017-01-01",
-      "end_date":"2017-01-20",
+      "start_date":"2017-01-02",
+      "end_date":"2017-01-06",
+      "duration":5,
       "bug":false,
       "high_priority":false,
       "un_billable":false,
@@ -109,6 +111,7 @@
 | approved         | Boolean                                           |
 | start_date       | Date                                              |
 | end_date         | Date                                              |
+| duration         | ***only v3*** Integer. Whole working days the task spans, counting the first working day on or after the start as day 1. Null when the task has no duration. |
 | bug              | Boolean                                           |
 | high_priority    | Boolean                                           |
 | un_billable      | Boolean                                           |
@@ -142,8 +145,9 @@
       "forecast":26.0,
       "remaining":26.0,
       "approved":true,
-      "start_date":"2017-01-01",
-      "end_date":"2017-01-20",
+      "start_date":"2017-01-02",
+      "end_date":"2017-01-06",
+      "duration":5,
       "bug":false,
       "high_priority":false,
       "un_billable":false,
@@ -186,6 +190,7 @@
 | approved         | Boolean                                           |
 | start_date       | Date                                              |
 | end_date         | Date                                              |
+| duration         | ***only v3*** Integer. Whole working days the task spans, counting the first working day on or after the start as day 1. Null when the task has no duration. |
 | bug              | Boolean                                           |
 | high_priority    | Boolean                                           |
 | un_billable      | Boolean                                           |
@@ -218,8 +223,9 @@
    "forecast":26.0,
    "remaining":26.0,
    "approved":true,
-   "start_date":"2017-01-01",
-   "end_date":"2017-01-20",
+   "start_date":"2017-01-02",
+   "end_date":"2017-01-06",
+   "duration":5,
    "bug":false,
    "high_priority":false,
    "un_billable":false,
@@ -261,6 +267,7 @@
 | approved         | Boolean                                           |
 | start_date       | Date                                              |
 | end_date         | Date                                              |
+| duration         | ***only v3*** Integer. Whole working days the task spans, counting the first working day on or after the start as day 1. Null when the task has no duration. |
 | bug              | Boolean                                           |
 | high_priority    | Boolean                                           |
 | un_billable      | Boolean                                           |
@@ -293,8 +300,9 @@
    "forecast":26.0,
    "remaining":26.0,
    "approved":true,
-   "start_date":"2017-01-01",
-   "end_date":"2017-01-20",
+   "start_date":"2017-01-02",
+   "end_date":"2017-01-06",
+   "duration":5,
    "bug":false,
    "high_priority":false,
    "un_billable":false,
@@ -336,6 +344,7 @@
 | approved         | Boolean                                           |
 | start_date       | Date                                              |
 | end_date         | Date                                              |
+| duration         | ***only v3*** Integer. Whole working days the task spans, counting the first working day on or after the start as day 1. Null when the task has no duration. |
 | bug              | Boolean                                           |
 | high_priority    | Boolean                                           |
 | un_billable      | Boolean                                           |
@@ -369,8 +378,9 @@
       "forecast":26.0,
       "remaining":26.0,
       "approved":true,
-      "start_date":"2017-01-01",
-      "end_date":"2017-01-20",
+      "start_date":"2017-01-02",
+      "end_date":"2017-01-06",
+      "duration":5,
       "bug":false,
       "high_priority":false,
       "un_billable":false,
@@ -441,6 +451,7 @@ POST https://api.forecast.it/api/v2/tasks/2/comments
 ## Create task
 
 - `POST /v3/tasks` - Creates a new task. Returns the same object as getting a single task.
+  See [Duration and dates](#duration-and-dates) for how `duration` works with the dates.
 
 - `POST /v2/tasks` - Creates a new task. Returns the same object as getting a single task. ***DEPRECATED***
 
@@ -457,6 +468,7 @@ POST https://api.forecast.it/api/v2/tasks/2/comments
 | approved         | Boolean (Defaults to true)                 |
 | start_date       | Date (YYYY-MM-DD)                          |
 | end_date         | Date (YYYY-MM-DD)                          |
+| duration         | ***only v3*** Integer. Whole working days the task spans, counting the first working day on or after the start as day 1 (1 to 365). Send null to clear it. |
 | bug              | Boolean (Defaults to false)                |
 | high_priority    | Boolean (Defaults to false)                |
 | un_billable      | Boolean (Defaults to false)                |
@@ -480,6 +492,8 @@ POST https://api.forecast.it/api/v3/tasks
    "parent_task_id":10, 
    "estimate":20,
    "approved":true,
+   "start_date":"2017-01-02",
+   "duration":5,
    "sprint":2,
    "owner_id":1
 }
@@ -488,6 +502,7 @@ POST https://api.forecast.it/api/v3/tasks
 ## Update task
 
 - `PUT /v3/tasks/{taskId}` - Updates an task. Returns the same object as getting a single task.
+  See [Duration and dates](#duration-and-dates) for how `duration` works with the dates.
 
 - `PUT /v2/tasks/{taskId}` - Updates an task. Returns the same object as getting a single task. ***DEPRECATED***
 
@@ -505,6 +520,7 @@ POST https://api.forecast.it/api/v3/tasks
 | approved         | Boolean (Defaults to true)                                                                |
 | start_date       | Date                                                                                      |
 | end_date         | Date                                                                                      |
+| duration         | ***only v3*** Integer. Whole working days the task spans, counting the first working day on or after the start as day 1 (1 to 365). Send null to clear it. |
 | bug              | Boolean                                                                                   |
 | high_priority    | Boolean                                                                                   |
 | un_billable      | Boolean                                                                                   |
@@ -525,6 +541,43 @@ PUT https://api.forecast.it/api/v2/tasks/1
    "title":"Implement and test login page"
 }
 ```
+
+## Duration and dates
+
+A task's `duration` is the number of working days it spans, counted from its start date. The first working day on or after the start date is day 1, so a task that starts on a Monday with a duration of 5 ends on the Friday of that week (for an account with a Monday to Friday working week). Duration can be read on v3 and v4 tasks, and sent when creating or updating a v3 task. It is not available on v2 tasks or on cards.
+
+You can send `start_date`, `end_date` and `duration` in the same request. They are handled as follows:
+
+- **A value you send back unchanged is not a change.** You can `GET` a task, change one field and `PUT` it back with all of its fields, and only the field you changed counts as an edit.
+- **A changed duration moves the end date.** If the task has a start date and you change the duration without changing `end_date`, the end date moves to the working day that is that many working days from the start.
+- **A changed duration and a changed end date must agree.** If the task has a start date and you change both, the number of working days from the start to the end must equal the duration. Otherwise the request is refused with `TASK_DURATION_CONFLICT`. It is also refused with that error, in that case, when the start and end dates are 3650 calendar days or more apart.
+- **Changing only dates.** If you send `end_date` (changed or not) without a duration, or change only `start_date`, the end date is kept and the duration is recalculated from the start and end dates.
+- **A task with no start date.** A changed duration is stored and no dates move.
+- **A null `start_date` or `end_date` is ignored.** The API does not clear a task's dates: a date sent as null keeps its stored value, and the rules above apply as if the field had not been sent. For example, `{"end_date": null, "duration": 5}` sent to a task that has a start date and a different duration does not clear the end date: it moves it to the 5th working day from the start.
+- **Clearing the duration.** Send `"duration": null` to clear it. If the task has both a start date and an end date, the duration is then recalculated from the two dates. Otherwise it is left empty.
+- **Range.** A changed duration must be a whole number from 1 to 365, otherwise the request is refused with `TASK_INVALID_DURATION`. A task that spans a longer range can have a duration above 365 when you read it. You can send that value back unchanged, but you cannot change a duration to a value above 365.
+
+### Sample JSON request
+
+PUT https://api.forecast.it/api/v3/tasks/1
+
+The task starts on 2017-01-02 (a Monday). The end date moves to Friday 2017-01-06, the 5th working day from the start.
+
+```javascript
+{
+   "duration":5
+}
+```
+
+### Errors
+
+Errors are returned with status 400 and the error code as the message, for example `{"status": 400, "message": "TASK_INVALID_DURATION"}`.
+
+| Error code                | When                                                                                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TASK_INVALID_DURATION     | A changed duration is below 1 or above 365.                                                                                                                                            |
+| TASK_DURATION_CONFLICT    | The duration and the end date are both changed, the task has a start date, and they do not agree. Or, in that case, when the start and end dates are 3650 calendar days or more apart. |
+| TASK_DURATION_NOT_ENABLED | A duration number is sent, but duration is not available for this account.                                                                                                             |
 
 ## Delete task
 
