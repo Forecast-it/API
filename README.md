@@ -115,6 +115,7 @@ Errors are returned in the following JSON format.
 - [Allocations](sections/allocations.md#allocations)
 - [Baseline Expenses](sections/baseline_expenses.md)
 - [Baseline Roles](sections/baseline_roles.md)
+- [Client contacts](sections/client_contacts.md#client-contacts)
 - [Clients](sections/clients.md#clients)
 - [Company contacts](sections/company_contacts.md)
 - [Company](sections/company.md#company)
